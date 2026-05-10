@@ -1,0 +1,78 @@
+/* --- DESIGN SETTINGS --- */
+:root {
+    --bg-color: #ffffff;
+    --text-main: #222222;
+    --text-light: #666666;
+    --accent-red: #c0392b;
+    --border-color: #eeeeee;
+}
+
+/* --- BASIC SETUP --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.5; }
+a { text-decoration: none; color: inherit; cursor: pointer; }
+ul { list-style: none; }
+
+/* --- HEADER & TOP BAR --- */
+.top-bar { height: 40px; display: flex; justify-content: center; align-items: center; font-size: 0.75rem; border-bottom: 1px solid var(--border-color); }
+.top-bar a { color: #d4af37; margin-left: 5px; font-weight: 700; }
+
+header {
+    height: 80px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0 40px;
+    border-bottom: 1px solid var(--border-color);
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-links { display: flex; gap: 25px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; }
+.nav-links li a:hover, .nav-links li.active a { color: var(--accent-red); }
+
+.logo { font-family: 'Oswald', sans-serif; font-size: 2.8rem; font-weight: 700; text-transform: uppercase; text-align: center; color: #222; }
+
+.header-icons { display: flex; gap: 20px; justify-content: flex-end; align-items: center; }
+.icon-btn { background: none; border: none; cursor: pointer; position: relative; transition: 0.2s; }
+.icon-btn svg { width: 22px; height: 22px; stroke: #222; }
+.badge { position: absolute; top: -5px; right: -8px; background: var(--accent-red); color: white; font-size: 0.65rem; padding: 2px 5px; border-radius: 10px; font-weight: 700; }
+
+/* --- PAGE CONTENT HANDLING --- */
+section { display: none; min-height: calc(100vh - 120px); }
+section.active { display: block; }
+
+/* --- HOME PAGE --- */
+.hero-section { position: relative; display: flex; align-items: center; overflow: hidden; height: calc(100vh - 120px); }
+.hero-content { position: absolute; left: 10%; z-index: 2; }
+.hero-subtitle { font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; margin-bottom: 10px; }
+.hero-title { font-size: 5.5rem; font-weight: 800; line-height: 1; margin-bottom: 25px; }
+.shop-btn { display: inline-block; background: #000; color: #fff; padding: 18px 50px; border-radius: 50px; font-weight: 700; text-transform: uppercase; }
+.hero-image { position: absolute; left: 50%; bottom: 0; height: 100%; transform: translateX(-50%); z-index: 1; }
+.hero-image img { height: 100%; object-fit: contain; }
+
+/* --- PRODUCT GRID --- */
+.breadcrumb { padding: 20px 40px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; }
+.product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; padding: 0 40px 40px; max-width: 1440px; margin: 0 auto; }
+.product-image { aspect-ratio: 2/3; border: 1px solid var(--border-color); margin-bottom: 10px; overflow: hidden; }
+.product-image img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; object-position: top; }
+.product-card:hover img { transform: scale(1.05); }
+.product-info h3 { font-size: 0.9rem; margin-bottom: 5px; text-transform: uppercase; }
+.product-info .price { font-weight: 700; color: var(--text-light); font-size: 0.85rem; }
+
+/* --- SEARCH PAGE --- */
+.search-page { position: relative; display: flex; align-items: center; background: #fff; height: calc(100vh - 120px); }
+.search-line { position: absolute; top: 55%; left: 10%; right: 10%; height: 1px; background: var(--accent-red); }
+.search-bar-container { width: 100%; padding: 0 10%; display: flex; justify-content: space-between; z-index: 10; align-items: center; }
+.search-input { border: none; font-size: 1.5rem; width: 80%; outline: none; background: transparent; }
+.search-btn { border: none; background: none; color: var(--accent-red); font-weight: 700; cursor: pointer; font-size: 1.2rem; text-transform: uppercase; }
+
+/* --- CATEGORIES PAGE --- */
+.categories-layout { display: flex; max-width: 1440px; margin: 0 auto; }
+.sidebar { width: 250px; padding: 40px; border-right: 1px solid var(--border-color); }
+.sidebar li { margin-bottom: 20px; font-weight: 700; font-size: 0.9rem; }
+.sidebar li a:hover { color: var(--accent-red); }
+.cat-content { flex: 1; display: flex; justify-content: flex-end; align-items: flex-end; overflow: hidden; height: calc(100vh - 120px); }
+.cat-content img { height: 105%; object-fit: cover; object-position: top right; }

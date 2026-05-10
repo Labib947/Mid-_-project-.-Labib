@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The MAll | All-in-One</title>
+    <!-- Modern Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Linking our external CSS file -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="top-bar">
+        <span>Eid Exclusive: Up to 40% Off Selected Items</span>
+        <a onclick="showPage('products')">Shop Now</a>
+    </div>
+
+    <!-- MAIN HEADER -->
+    <header>
+        <nav>
+            <ul class="nav-links">
+                <li><a onclick="showPage('products')">MEN</a></li>
+                <li><a onclick="showPage('products')">NEW ARRIVAL</a></li>
+                <li><a onclick="showPage('home')">EID UL FITR/26</a></li>
+                <li><a onclick="showPage('products')">SALE</a></li>
+                <li><a onclick="showPage('categories')">ACCESSORIES</a></li>
+            </ul>
+        </nav>
+
+        <a onclick="showPage('home')" class="logo">The MAll</a>
+
+        <div class="header-icons">
+            <a onclick="showPage('search')" class="icon-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </a>
+            <button class="icon-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </button>
+            <button class="icon-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                <span class="badge">0</span>
+            </button>
+            <button class="icon-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                <span class="badge">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- PAGE: HOME -->
+    <section id="home" class="active">
+        <main class="hero-section">
+            <div class="hero-content">
+                <div class="hero-subtitle">NEW CLLECTION</div>
+                <h1 class="hero-title">EID UL FITR/26</h1>
+                <a onclick="showPage('products')" class="shop-btn">SHOP NOW</a>
+            </div>
+            <div class="hero-image"><img src="assets/home-model.png" alt="Model"></div>
+        </main>
+    </section>
+
+    <!-- PAGE: PRODUCTS -->
+    <section id="products">
+        <div class="breadcrumb">
+            <a onclick="showPage('home')">Home</a> / MAN / ETHNIC WEAR / <strong>Panjabi</strong>
+        </div>
+        <main class="product-grid">
+            <div class="product-card">
+                <div class="product-image"><img src="assets/panjabi-black.png" alt="Black Panjabi"></div>
+                <div class="product-info"><h3>MENS Panjabi Set</h3><div class="price">BDT 4,500</div></div>
+            </div>
+            <div class="product-card">
+                <div class="product-image"><img src="assets/panjabi-grey.png" alt="Grey Panjabi"></div>
+                <div class="product-info"><h3>Grey Classic Panjabi</h3><div class="price">BDT 3,800</div></div>
+            </div>
+            <div class="product-card">
+                <div class="product-image"><img src="assets/panjabi-maroon.png" alt="Maroon Panjabi"></div>
+                <div class="product-info"><h3>Maroon Festive Panjabi</h3><div class="price">BDT 4,900</div></div>
+            </div>
+            <div class="product-card">
+                <div class="product-image"><img src="assets/panjabi-pink.png" alt="Pink Festive Panjabi"></div>
+                <div class="product-info"><h3>Pink Festive Panjabi</h3><div class="price">BDT 4,900</div></div>
+            </div>
+        </main>
+    </section>
+
+    <!-- PAGE: SEARCH -->
+    <section id="search">
+        <main class="search-page">
+            <div class="search-line"></div>
+            <div class="search-bar-container">
+                <input type="text" class="search-input" placeholder="Search Entire Storage Here..." id="searchBox">
+                <button class="search-btn">Search</button>
+            </div>
+            <div class="hero-image"><img src="assets/home-model.png" alt="Search model"></div>
+        </main>
+    </section>
+
+    <!-- PAGE: CATEGORIES -->
+    <section id="categories">
+        <div class="categories-layout">
+            <aside class="sidebar">
+                <ul>
+                    <li><a onclick="showPage('products')">New Arrivals</a></li>
+                    <li><a onclick="showPage('products')">Premium Collection</a></li>
+                    <li><a onclick="showPage('products')">Eid Specials</a></li>
+                    <li><a onclick="showPage('products')">Best Sellers</a></li>
+                </ul>
+            </aside>
+            <div class="cat-content"><img src="assets/panjabi-grey.png" alt="Category Model"></div>
+        </div>
+    </section>
+
+    <!-- JAVASCRIPT FOR PAGE SWITCHING -->
+    <script>
+        function showPage(pageId) {
+            // 1. Hide all sections
+            const sections = document.querySelectorAll('section');
+            sections.forEach(s => s.classList.remove('active'));
+
+            // 2. Show the one we want
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            // 3. Focus search box if search page is opened
+            if (pageId === 'search') {
+                setTimeout(() => document.getElementById('searchBox').focus(), 100);
+            }
+
+            // 4. Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
